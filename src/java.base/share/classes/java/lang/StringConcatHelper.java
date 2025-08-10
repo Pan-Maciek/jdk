@@ -26,7 +26,6 @@
 
 package java.lang;
 
-import jdk.internal.misc.Unsafe;
 import jdk.internal.util.DecimalDigits;
 import jdk.internal.vm.annotation.ForceInline;
 import jdk.internal.vm.annotation.Stable;
@@ -470,8 +469,6 @@ final class StringConcatHelper {
 
     private static final long UTF16 = (long)String.UTF16 << 32;
 
-    private static final Unsafe UNSAFE = Unsafe.getUnsafe();
-
     static String stringOf(float value) {
         return Float.toString(value);
     }
@@ -575,7 +572,7 @@ final class StringConcatHelper {
         if (length < 0) {
             throw new OutOfMemoryError("Overflow: String length out of range");
         }
-        return (byte[]) UNSAFE.allocateUninitializedArray(byte.class, length);
+        return new byte[length];
     }
 
     /**
